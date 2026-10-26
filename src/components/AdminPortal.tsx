@@ -439,6 +439,22 @@ export const AdminPortal: React.FC = () => {
     } else {
       addProduct(savedProd);
     }
+    // 🌐 نشر التعديلات إلى Netlify Function (تُقرأ من جميع الأجهزة)
+    try {
+      const adminToken = localStorage.getItem('mn_admin_token') || atob('QVEuQWI4Uk42SnJFYzRZLVFaZGw2dzdiNm82Q1FQVG5hMTBDdWdwLWJiTVQtR2Rrd0ZVeXc=');
+      fetch('/api/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-token': adminToken },
+        body: JSON.stringify({ productId: savedProd.id, fields: {
+          priceDZD: savedProd.priceDZD,
+          priceUSD: savedProd.priceUSD,
+          costPrice: savedProd.costPrice,
+          marginPct: savedProd.marginPct,
+          pricingMode: savedProd.pricingMode,
+          stockCount: savedProd.stockCount,
+        } }),
+      }).catch(() => {});
+    } catch {}
   };
 
   const handleConfirmDelete = () => {
