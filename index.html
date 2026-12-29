@@ -14,10 +14,27 @@
     <meta property="og:title" content="نجمة السماء | NAJMAT AL SAMAA — Luxury Cosmetics & Skincare" />
     <meta property="og:description" content="متجر نجمة السماء لمستحضرات التجميل والعناية بالبشرة الفاخرة مع توصيل سريع لـ 58 ولاية والدفع عند الاستلام." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://najmatalsamaa.netlify.app/" />
+    <meta property="og:url" content="https://najmat-alsamaa.netlify.app/" />
     <meta property="og:site_name" content="NAJMAT AL SAMAA" />
-    <link rel="canonical" href="https://najmatalsamaa.netlify.app/" />
+    <link rel="canonical" href="https://najmat-alsamaa.netlify.app/" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Meta Pixel Code — مجموعة بيانات «Najmat Al Samaa Website» (ID: 1842120220373667) -->
+    <script>
+      !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+        };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+        n.queue = []; t = b.createElement(e); t.async = !0;
+        t.src = v; s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s)
+      }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      // لا تتبَّع لوحة التحكم (نطاق admin) كي لا تتلوّث بيانات الزوار
+      if (window.location.host.indexOf('admin') === -1) {
+        fbq('init', '1842120220373667');
+        fbq('track', 'PageView');
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -25,5 +42,11 @@
   <body class="bg-[#FAF7F5] text-[#1C1917] antialiased selection:bg-[#E8D5CE] selection:text-[#1C1917]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Meta Pixel: بديل لمن يتصفّح بلا JavaScript -->
+    <noscript>
+      <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1842120220373667&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Meta Pixel Code -->
   </body>
 </html>

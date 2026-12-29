@@ -4,6 +4,7 @@ import { useShop } from '../context/ShopContext';
 import { useLanguage } from '../context/LanguageContext';
 import { WILAYAS_LIST } from '../data/regions';
 import { productName, pickText } from '../utils/localize';
+import { trackPurchase } from '../utils/fbPixel';
 import { ProductVisual } from './ProductVisual';
 
 export const ExpressCheckoutModal: React.FC = () => {
@@ -123,6 +124,15 @@ export const ExpressCheckoutModal: React.FC = () => {
             }
           : undefined
       });
+
+      // Meta Pixel: تأكيد الطلب (Purchase) — قيمته الإجمالي مع التوصيل
+      trackPurchase(
+        isDirectOrder
+          ? [{ product: directCheckoutItem.product, quantity: 1 }]
+          : cart.map((item) => ({ product: item.product, quantity: item.quantity })),
+        grandTotalDZD
+      );
+
       setIsSubmitting(false);
       closeCheckout();
     }, 400);

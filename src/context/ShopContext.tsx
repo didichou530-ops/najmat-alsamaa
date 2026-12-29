@@ -3,6 +3,7 @@ import { Product, CartItem, Shade, Order, OrderStatus } from '../types';
 import { LUXURY_PRODUCTS } from '../data/products';
 import { CATALOG_VERSION } from '../data/mediaVersion';
 import { FREE_SAMPLES_LIST, WILAYAS_LIST } from '../data/regions';
+import { trackAddToCart, trackInitiateCheckout, trackViewContent } from '../utils/fbPixel';
 
 export const FREE_SHIPPING_THRESHOLD_DZD = 8000;
 export const FREE_SHIPPING_THRESHOLD_USD = 60;
@@ -272,6 +273,20 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   } | null>(null);
 
   const [isQuizOpen, setIsQuizOpen] = useState(false);
+
+  // Meta Pixel: مشاهدة منتج (ViewContent) — مرة واحدة لكل فتح للمنتج،
+  // مع تجاهل التحديثات المتكرّرة لنفس المنتج أثناء مزامنة الكتالوج.
+  const viewedProductIdRef = React.useRef<string | null>(null);
+  useEffect(() => {
+    if (!activeProduct) {
+      viewedProductIdRef.current = null;
+      return;
+    }
+    if (viewedProductIdRef.current === activeProduct.id) return;
+    viewedProductIdRef.current = activeProduct.id;
+    trackViewContent(activeProduct);
+  }, [activeProduct]);
+
   const [currentTab, setCurrentTab] = useState<'catalog' | 'tracking' | 'admin'>('catalog');
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
 
@@ -422,6 +437,12 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setDirectCheckoutItem(null);
     }
     setIsCheckoutOpen(true);
+
+    // Meta Pixel: بدء إتمام الطلب (InitiateCheckout)
+    const items = directItem
+      ? [{ product: directItem.product, quantity: 1 }]
+      : cart.map((item) => ({ product: item.product, quantity: item.quantity }));
+    trackInitiateCheckout(items);
   };
 
   const closeCheckout = () => {
@@ -456,6 +477,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ];
     });
     setIsCartOpen(true);
+    trackAddToCart(product, wanted);
   };
 
   const removeFromCart = (cartItemId: string) => {
